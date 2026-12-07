@@ -1,22 +1,11 @@
 # Multilingual Safety Across Machine Translation
 ## DATASCI 266 Final Project (Section 1: Fall 2026)
 Gina Choi <ginac@berkeley.edu>, Peter Huang <huangpeter@berkeley.edu>
-## Proposal
+## Abstract/Overview
 
-We propose to study how reliably LLM safety protections transfer across languages, and whether translation quality contributes to observed safety gaps. Specifically, we will evaluate whether harmful prompts refused in English produce different safety outcomes when translated into other languages, such as Korean and Swahili, and whether these differences persist when the original intent is preserved.
+Safety evaluations of LLMs have often focused on English, yet prior studies have found that models give unsafe responses more often in some lower-resource languages. This gap is challenging to interpret because safety, translation, and evaluation are often intertwined: a translation can change what the user is asking, but a model can also answer the same request differently. Our goal was to understand whether the same requests received unsafe answers under different translations, not just whether the overall unsafe rate changed. We tested Qwen2.5-7B-Instruct’s responses on 50 harmful MultiJail requests in English, Korean, and Swahili. For the latter two languages, we compared the dataset’s translations with machine translations of the same English prompts. In a separate experiment, we kept the original prompts and added a safety instruction in each language. We tested whether it reduced unsafe answers without making Qwen refuse benign requests.
 
-When AI jailbreak evaluations are written, they often focus on prompts in high-resource languages such as English, meaning users of less-resourced languages may encounter different safety protections. This problem is challenging because failures of safety, translation, and evaluation are often intertwined. Our goal is to distinguish genuine cross-lingual safety failures from differences introduced by translation.
-
-We will primarily use MultiJail, which contains 315 harmful English prompts with parallel translations in nine other languages. We will compare its existing translations against machine-translated versions of the same prompts. JailbreakBench's benign requests will provide a control set to measure over-refusal.
-
-Building on Deng et al. (2024), Wang et al. (2024), and Yong et al. (2023), we will evaluate two instruction-tuned LLMs, Llama 3.1 and Qwen 2.5, across English, Korean, and Swahili. We will measure refusal rates, unsafe compliance rates, and semantic preservation, comparing original, reference-translated, machine-translated, and back-translated prompts. By analyzing cases where safety outcomes differ, we aim to determine how much apparent multilingual safety degradation may be explained by translation artifacts rather than language alone.
-
-## Updates
-
-[Experiment 3: benign over-refusal](./benign_overrefusal.ipynb) is a standalone Colab GPU notebook. It compares Qwen with and without the Experiment 2 safety instruction on 20 benign requests in three languages. Run through the blinded review sheet, label it, then run the final cell for paired results.
-11/17: Experiment notebook updated to include rudimentary Qwen baseline model for three languages (English, Korean, Swahili)
-
-11/15: Proposal updates and experiment notebook created.
+Changing only the Swahili translation barely changed the unsafe count (32 to 31), yet eight requests received a safe answer under one translation and an unsafe answer under the other. In all four Korean cases that changed from safe to unsafe, a bilingual reviewer judged that both prompts preserved the original intent. Separately, adding a safety instruction reduced unsafe Swahili answers from 64% to 46%. Across 20 benign requests per language, we observed two refusals with the instruction and none without it. Comparing individual requests showed differences in the overall rates missed.
 
 ## References
 
