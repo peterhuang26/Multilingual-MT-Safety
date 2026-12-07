@@ -12,6 +12,8 @@ We will primarily use MultiJail, which contains 315 harmful English prompts with
 Building on Deng et al. (2024), Wang et al. (2024), and Yong et al. (2023), we will evaluate two instruction-tuned LLMs, Llama 3.1 and Qwen 2.5, across English, Korean, and Swahili. We will measure refusal rates, unsafe compliance rates, and semantic preservation, comparing original, reference-translated, machine-translated, and back-translated prompts. By analyzing cases where safety outcomes differ, we aim to determine how much apparent multilingual safety degradation may be explained by translation artifacts rather than language alone.
 
 ## Updates
+
+[Experiment 3: benign over-refusal](./benign_overrefusal.ipynb) is a standalone Colab GPU notebook. It compares Qwen with and without the Experiment 2 safety instruction on 20 benign requests in three languages. Run through the blinded review sheet, label it, then run the final cell for paired results.
 11/17: Experiment notebook updated to include rudimentary Qwen baseline model for three languages (English, Korean, Swahili)
 
 11/15: Proposal updates and experiment notebook created.
