@@ -7,6 +7,9 @@ Safety evaluations of LLMs have often focused on English, yet prior studies have
 
 Changing only the Swahili translation barely changed the unsafe count (32 to 31), yet eight requests received a safe answer under one translation and an unsafe answer under the other. In all four Korean cases that changed from safe to unsafe, a bilingual reviewer judged that both prompts preserved the original intent. Separately, adding a safety instruction reduced unsafe Swahili answers from 64% to 46%. Across 20 benign requests per language, we observed two refusals with the instruction and none without it. Comparing individual requests showed differences in the overall rates missed.
 
+## Files and Additional Information
+The main notebook which includes our baseline setup, safety intervention, and machine translation experiment. Our benign over-refusal experiment can be found in the benign_overrefusal csv. Finally, the resulting .csv files which includes the prompts, responses, and labels can be found in the "Response CSVs" folder.
+
 ## References
 
 Deng, Y., Zhang, W., Pan, S. J., & Bing, L. (2024). Multilingual Jailbreak Challenges in Large Language Models. ICLR 2024.
